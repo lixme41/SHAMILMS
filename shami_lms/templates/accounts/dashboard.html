@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SHAMI{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 style="color: var(--primary); margin-bottom: 30px;"><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+    <div class="stats-grid">
+        <div class="stat-card"><i class="fas fa-book" style="font-size: 32px; color: var(--primary);"></i><h3>Subjects</h3><div class="stat-number">4</div></div>
+        <div class="stat-card"><i class="fas fa-check-circle" style="font-size: 32px; color: var(--success);"></i><h3>Completed</h3><div class="stat-number">2</div></div>
+        <div class="stat-card"><i class="fas fa-star" style="font-size: 32px; color: var(--warning);"></i><h3>Avg Score</h3><div class="stat-number">78%</div></div>
+        <div class="stat-card"><i class="fas fa-certificate" style="font-size: 32px; color: var(--primary);"></i><h3>Certificates</h3><div class="stat-number">1</div></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div class="card"><div class="card-header"><i class="fas fa-clock"></i> Recent Activity</div><div class="card-body"><p>Completed History Unit 1 - 78%</p><p>Started History Unit 2</p></div></div>
+        <div class="card"><div class="card-header"><i class="fas fa-trophy"></i> Achievements</div><div class="card-body"><p>History Certificate - Grade B</p><p>First Quiz Completed</p></div></div>
+    </div>
+</div>
+{% endblock %}

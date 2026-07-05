@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ subject.name }} - SHAMI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'subject_list' %}" style="color: var(--primary);">← Back to Subjects</a>
+    </div>
+    
+    <div style="display: flex; align-items: center; gap: 30px; margin-bottom: 40px;">
+        <span style="font-size: 80px;">{{ subject.icon }}</span>
+        <div>
+            <h1 style="color: var(--primary); font-size: 42px;">{{ subject.name }}</h1>
+            <p style="font-size: 18px; color: var(--gray);">{{ subject.get_level_display }} • {{ units.count }} Units Available</p>
+        </div>
+    </div>
+    
+    <p style="font-size: 18px; margin-bottom: 30px;">{{ subject.description }}</p>
+    
+    <h2 style="color: var(--primary); margin-bottom: 30px;">Course Units</h2>
+    
+    <div class="grid">
+        {% for unit in units %}
+        <div class="card">
+            <div class="card-header">
+                Unit {{ unit.order }}: {{ unit.title }}
+            </div>
+            <div class="card-body">
+                <p>{{ unit.description }}</p>
+                <div style="margin: 15px 0;">
+                    <span style="background: var(--light-gray); padding: 4px 12px; border-radius: 20px; margin-right: 10px;">📄 PDF Notes</span>
+                    <span style="background: var(--light-gray); padding: 4px 12px; border-radius: 20px;">🎥 Video Lessons</span>
+                </div>
+                <a href="{% url 'unit_detail' subject.slug unit.slug %}" class="btn btn-primary">Start Unit →</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No units available yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

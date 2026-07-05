@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHAMI - {% block title %}Learn • Understand • Succeed{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <i class="fas fa-graduation-cap"></i> SHAMI
+        </a>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="{% url 'subject_list' %}"><i class="fas fa-book"></i> Subjects</a>
+                <a href="{% url 'student_progress' %}"><i class="fas fa-chart-line"></i> Progress</a>
+                <a href="{% url 'profile' %}"><i class="fas fa-user"></i> {{ user.username }}</a>
+                {% if user.is_teacher or user.is_admin_user %}
+                    <a href="/admin/"><i class="fas fa-cog"></i> Admin</a>
+                {% endif %}
+                <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            {% else %}
+                <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+                <a href="{% url 'subject_list' %}"><i class="fas fa-book"></i> Subjects</a>
+                <a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="{% url 'signup' %}"><i class="fas fa-user-plus"></i> Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+    
+    {% if messages %}
+        <div style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    {% block content %}{% endblock %}
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3><i class="fas fa-graduation-cap"></i> SHAMI</h3>
+                <p>Smart Helpful Accessible Meaningful Interactive</p>
+                <p>Learn • Understand • Succeed</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="{% url 'home' %}">Home</a><br>
+                <a href="{% url 'subject_list' %}">Subjects</a><br>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> info@shami.rw</p>
+                <p><i class="fas fa-phone"></i> +250 781 122 082</p>
+                <p><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px;">
+            <p>&copy; 2026 SHAMI. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

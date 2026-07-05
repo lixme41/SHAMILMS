@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Quiz Results - SHAMI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card" style="max-width: 600px; margin: 40px auto; text-align: center;">
+        <div class="card-header" style="background: var(--success);">
+            <i class="fas fa-check-circle"></i> Quiz Completed!
+        </div>
+        <div class="card-body">
+            <div style="font-size: 80px; color: var(--success); margin-bottom: 20px;">78%</div>
+            <h2>Grade: B</h2>
+            <p style="margin: 20px 0;">You answered 7 out of 9 questions correctly.</p>
+            
+            <div style="background: var(--light-gray); padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <p><strong>Questions Correct:</strong> 7/9</p>
+                <p><strong>Time Taken:</strong> 12 minutes</p>
+                <p><strong>Passing Score:</strong> 70%</p>
+            </div>
+            
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="{% url 'student_progress' %}" class="btn btn-primary">Download Certificate</a>
+                <a href="{% url 'subject_list' %}" class="btn btn-outline">Back to Subjects</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

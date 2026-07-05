@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ unit.title }} - SHAMI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'subject_detail' subject.slug %}" style="color: var(--primary);">← Back to {{ subject.name }}</a>
+    </div>
+    
+    <h1 style="color: var(--primary); margin-bottom: 10px;">{{ unit.title }}</h1>
+    <p style="color: var(--gray); margin-bottom: 30px;">{{ subject.name }} • Unit {{ unit.order }}</p>
+    
+    <p style="font-size: 18px; margin-bottom: 30px;">{{ unit.description }}</p>
+    
+    <h2 style="color: var(--primary); margin-bottom: 20px;">Learning Materials</h2>
+    
+    <div class="grid">
+        {% for topic in topics %}
+        <div class="card">
+            <div class="card-header">
+                {% if topic.content_type == 'pdf' %}
+                    <i class="fas fa-file-pdf"></i>
+                {% elif topic.content_type == 'video' %}
+                    <i class="fas fa-video"></i>
+                {% elif topic.content_type == 'link' %}
+                    <i class="fas fa-link"></i>
+                {% else %}
+                    <i class="fas fa-file-alt"></i>
+                {% endif %}
+                {{ topic.title }}
+            </div>
+            <div class="card-body">
+                <p>{{ topic.content }}</p>
+                {% if topic.file %}
+                    <a href="{{ topic.file.url }}" class="btn btn-outline" style="margin-top: 15px;">Download File</a>
+                {% endif %}
+                {% if topic.external_url %}
+                    <a href="{{ topic.external_url }}" target="_blank" class="btn btn-outline" style="margin-top: 15px;">Open Link</a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p>No materials available yet.</p>
+        {% endfor %}
+    </div>
+    
+    {% if quizzes %}
+    <div style="margin-top: 40px;">
+        <h2 style="color: var(--primary); margin-bottom: 20px;">Quizzes</h2>
+        {% for quiz in quizzes %}
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-body" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>{{ quiz.title }}</h3>
+                    <p>Passing Score: {{ quiz.passing_score }}%</p>
+                </div>
+                <a href="{% url 'take_quiz' quiz.id %}" class="btn btn-primary">Take Quiz</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

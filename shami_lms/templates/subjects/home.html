@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - SHAMI{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <h1>Welcome to SHAMI</h1>
+        <p>Smart Helpful Accessible Meaningful Interactive</p>
+        <p style="font-size: 24px; margin-bottom: 30px;">Learn • Understand • Succeed</p>
+        <a href="{% url 'subject_list' %}" class="btn btn-secondary" style="font-size: 18px; padding: 14px 32px;">
+            Start Learning <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<section class="container">
+    <h2 style="text-align: center; color: var(--primary); margin-bottom: 40px;">Why Choose SHAMI?</h2>
+    <div class="grid">
+        <div class="card">
+            <div class="card-body" style="text-align: center;">
+                <i class="fas fa-book-open" style="font-size: 48px; color: var(--primary); margin-bottom: 20px;"></i>
+                <h3>REB Aligned</h3>
+                <p>Curriculum follows Rwanda Education Board syllabus for Senior 4-6 students.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body" style="text-align: center;">
+                <i class="fas fa-chart-line" style="font-size: 48px; color: var(--primary); margin-bottom: 20px;"></i>
+                <h3>Track Progress</h3>
+                <p>Monitor your learning with detailed reports and certificates.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body" style="text-align: center;">
+                <i class="fas fa-certificate" style="font-size: 48px; color: var(--primary); margin-bottom: 20px;"></i>
+                <h3>Earn Certificates</h3>
+                <p>Receive certificates upon completing each subject unit.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="background: var(--light-gray); padding: 60px 0; margin-top: 40px;">
+    <div class="container">
+        <h2 style="text-align: center; color: var(--primary); margin-bottom: 40px;">Available Subjects</h2>
+        <div class="grid">
+            <div class="card"><div class="card-body" style="text-align: center;"><span style="font-size: 48px;">📚</span><h3>History</h3><p>Senior 4-6</p><span style="background: var(--success); color: white; padding: 4px 12px; border-radius: 20px;">Active</span></div></div>
+            <div class="card" style="opacity: 0.7;"><div class="card-body" style="text-align: center;"><span style="font-size: 48px;">⚡</span><h3>Physics</h3><p>Senior 4-6</p><span style="background: var(--warning); color: var(--dark); padding: 4px 12px; border-radius: 20px;">Coming Soon</span></div></div>
+            <div class="card" style="opacity: 0.7;"><div class="card-body" style="text-align: center;"><span style="font-size: 48px;">📊</span><h3>Economics</h3><p>Senior 4-6</p><span style="background: var(--warning); color: var(--dark); padding: 4px 12px; border-radius: 20px;">Coming Soon</span></div></div>
+            <div class="card" style="opacity: 0.7;"><div class="card-body" style="text-align: center;"><span style="font-size: 48px;">🧪</span><h3>Chemistry</h3><p>Senior 4-6</p><span style="background: var(--warning); color: var(--dark); padding: 4px 12px; border-radius: 20px;">Coming Soon</span></div></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

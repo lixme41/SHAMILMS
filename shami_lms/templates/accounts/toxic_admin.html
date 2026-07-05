@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHAMI Control Panel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+        }
+        .toxic-header {
+            background: #111;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #222;
+        }
+        .toxic-header h2 {
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+        }
+        .toxic-header a {
+            color: #f00;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .toxic-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .toxic-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .toxic-card:hover {
+            border-color: #0f0;
+            box-shadow: 0 0 20px rgba(0,255,0,0.1);
+        }
+        .toxic-card i {
+            font-size: 40px;
+            color: #0f0;
+            margin-bottom: 15px;
+        }
+        .toxic-card h3 { margin-bottom: 10px; }
+        .toxic-card p { color: #555; font-size: 14px; margin-bottom: 20px; }
+        .toxic-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #0f0;
+            color: #000;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+        }
+        .toxic-btn:hover { background: #0c0; }
+        @media (max-width: 768px) {
+            .toxic-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="toxic-header">
+        <h2>>_ SHAMI CONTROL PANEL</h2>
+        <div>
+            <span style="color: #0f0; margin-right: 20px;">{{ user.username }}</span>
+            <a href="{% url 'logout' %}">LOGOUT</a>
+        </div>
+    </div>
+    
+    <div class="toxic-grid">
+        <a href="/admin/auth/user/" class="toxic-card" style="text-decoration: none;">
+            <i class="fas fa-users"></i>
+            <h3>Users</h3>
+            <p>Manage Students, Teachers, Admins</p>
+            <span class="toxic-btn">MANAGE</span>
+        </a>
+        
+        <a href="/admin/subjects/subject/" class="toxic-card" style="text-decoration: none;">
+            <i class="fas fa-book"></i>
+            <h3>Subjects</h3>
+            <p>Add/Edit Subjects & Units</p>
+            <span class="toxic-btn">MANAGE</span>
+        </a>
+        
+        <a href="/admin/quizzes/quiz/" class="toxic-card" style="text-decoration: none;">
+            <i class="fas fa-question-circle"></i>
+            <h3>Quizzes</h3>
+            <p>Create Quizzes & Questions</p>
+            <span class="toxic-btn">MANAGE</span>
+        </a>
+        
+        <a href="/admin/reports/certificate/" class="toxic-card" style="text-decoration: none;">
+            <i class="fas fa-certificate"></i>
+            <h3>Certificates</h3>
+            <p>View & Issue Certificates</p>
+            <span class="toxic-btn">MANAGE</span>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Quiz - SHAMI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="color: var(--primary); margin-bottom: 30px;">Quiz</h1>
+    
+    <div class="card">
+        <div class="card-header">
+            Question 1 of 5
+        </div>
+        <div class="card-body">
+            <h3 style="margin-bottom: 20px;">When did Rwanda gain independence?</h3>
+            
+            <form method="POST" action="{% url 'submit_quiz' 1 %}">
+                {% csrf_token %}
+                <div style="margin-bottom: 15px;">
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="radio" name="answer" value="1959"> 1959
+                    </label>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="radio" name="answer" value="1962"> 1962
+                    </label>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="radio" name="answer" value="1994"> 1994
+                    </label>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                    <button class="btn btn-outline" disabled>Previous</button>
+                    <button type="submit" class="btn btn-primary">Submit Answer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Panel</title>
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .login-box {
+            background: #111;
+            padding: 50px 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #222;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .login-box h1 {
+            color: #0f0;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        .login-box p {
+            color: #555;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 12px;
+        }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #0f0; font-size: 13px; font-family: 'Courier New', monospace; }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #0a0a0a;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+        }
+        input:focus { outline: none; border-color: #0f0; box-shadow: 0 0 10px rgba(0,255,0,0.1); }
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #0f0;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+        }
+        .btn-login:hover { background: #0c0; }
+        .alert { padding: 14px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; }
+        .alert-error { background: #1a0000; color: #f00; border-left: 4px solid #f00; }
+        .alert-success { background: #001a00; color: #0f0; border-left: 4px solid #0f0; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>>_ ACCESS PANEL</h1>
+        <p>Authorized personnel only</p>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Username:</label>
+                <input type="text" name="username" required autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" name="password" required autocomplete="off">
+            </div>
+            <button type="submit" class="btn-login">ACCESS SYSTEM</button>
+        </form>
+    </div>
+</body>
+</html>
